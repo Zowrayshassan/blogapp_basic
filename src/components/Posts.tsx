@@ -1,6 +1,8 @@
 import PostCard from './postcard';
 import { IS_ADMIN } from './constants';
-import { prisma } from '../../lib/prisma';
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
 
 async function getPosts() {
   // ✅ Include author info so we can access name & image
@@ -26,6 +28,7 @@ export default async function Posts() {
     <div className="space-x-4 max-w-xl space-y-5 mx-auto">
       {posts.map((post) => (
         <PostCard
+          key={post.id}
           id={post.id}
           title={post.title}
           content={post.content}
@@ -37,3 +40,4 @@ export default async function Posts() {
     </div>
   );
 }
+ 

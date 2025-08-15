@@ -1,16 +1,40 @@
-import React from 'react'
-import { LogIn } from 'lucide-react'
-import {  Button } from './ui/button'
+"use client";
 
+import { useSession, signIn, signOut } from "next-auth/react";
+import { LogIn, LogOut } from "lucide-react";
+import { Button } from "./ui/button";
 
-function Authbutton() {
+export default function Authbutton() {
+  const { data: session, status } = useSession();
+
+  if (status === "loading") {
+    return <Button disabled>Loading...</Button>;
+  }
+
+  if (session) {
+    return (
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => signOut({ callbackUrl: "/" })}
+      >
+        <LogOut className="mr-2" /> Logout
+      </Button>
+    );
+  }
+
   return (
-    <div>
-            <Button variant="outline" size="sm" className="transition duration-75 ease-in cursor-pointer hover:scale-105">
-                     <LogIn />  SignIn
-            </Button>
-    </div>
-  )
+    <Button
+      variant="outline"
+      size="sm"
+      onClick={() =>
+        signIn("google", {
+          callbackUrl: "/",
+          prompt: "select_account",
+        })
+      }
+    >
+      <LogIn className="mr-2" /> Sign In with Google
+    </Button>
+  );
 }
-
-export default Authbutton

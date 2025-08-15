@@ -18,7 +18,7 @@ import { IS_LIKED } from './constants';
 // ✅ Added createdAt in props
 interface CardProps {
   title: string;
-  id: number;
+  id: string;
   content: string | null;
   name: string | null;
   image: string | null;
@@ -28,7 +28,7 @@ interface CardProps {
 function PostCard(props: CardProps) {
   
   return (
-    <div className="hover:transform hover:scale-105 transition duration-75 ease-in cursor-pointer">
+    <div className="hover:cursor-pointer">
       <Card>
         <CardHeader className="flex items-center gap-3">
           <Avatar>

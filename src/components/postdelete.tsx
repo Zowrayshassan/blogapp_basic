@@ -4,7 +4,7 @@ const prisma = new PrismaClient();
 export async function deletePost(postId: number) {
   try {
     const deleted = await prisma.post.delete({
-      where: { id: postId },
+    where: { id: String(postId) },
     });
 
     console.log('✅ Post deleted:', deleted);

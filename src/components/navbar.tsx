@@ -1,3 +1,4 @@
+'use client'; 
 import { Button } from "./ui/button";
 import { PlusCircle } from "lucide-react";
 import React from "react";
@@ -5,6 +6,7 @@ import { LogIn } from "lucide-react";
 import Link from "next/link";
 import Authbutton from './authbutton';
 import { IS_ADMIN } from "./constants";
+
 
 const navbar = () => {              
   return (
@@ -28,11 +30,7 @@ const navbar = () => {
           </Link>
 
           }
-          <Link href="/login">
-            <Authbutton></Authbutton>
-          </Link>
-            
-          
+          <Authbutton />
         </div>
     </header>
   );
